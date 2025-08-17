@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký</title>
+</head>
+<body>
+<h2>Đăng ký tài khoản</h2>
+
+<div th:if="${error}" style="color:red;">[[${error}]]</div>
+<div th:if="${param.success}" style="color:green;">Đăng ký thành công!</div>
+
+<form th:action="@{/register}" method="post" enctype="multipart/form-data" th:object="${user}">
+    <label>Email:</label>
+    <input type="email" th:field="*{email}" required><br>
+
+    <label>Password:</label>
+    <input type="password" th:field="*{password}" required><br>
+
+    <label>Full Name:</label>
+    <input type="text" th:field="*{fullName}" required><br>
+
+    <label>Avatar:</label>
+    <input type="file" name="avatarFile"><br>
+
+    <button type="submit">Đăng ký</button>
+</form>
+</body>
+</html>

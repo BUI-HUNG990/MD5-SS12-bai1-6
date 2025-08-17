@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+</head>
+<body>
+<h2>Thông tin cá nhân</h2>
+
+<div th:if="${message}" style="color:green;" th:text="${message}"></div>
+<div th:if="${error}" style="color:red;" th:text="${error}"></div>
+
+<form th:action="@{/users}" th:object="${user}" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Họ và tên:</label>
+        <input type="text" th:field="*{fullName}" />
+    </div>
+    <div>
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" />
+    </div>
+    <div>
+        <label>Điện thoại:</label>
+        <input type="text" th:field="*{phone}" />
+    </div>
+    <div>
+        <label>Avatar hiện tại:</label>
+        <img th:src="${user.avatar}" alt="Avatar" width="120"/>
+    </div>
+    <div>
+        <label>Cập nhật avatar:</label>
+        <input type="file" name="avatarFile"/>
+    </div>
+    <div>
+        <button type="submit">Cập nhật</button>
+    </div>
+</form>
+</body>
+</html>

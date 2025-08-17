@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm bài viết mới</title>
+</head>
+<body>
+<h2>Thêm bài viết mới</h2>
+
+<div th:if="${error}" style="color:red;">
+    <p th:text="${error}"></p>
+</div>
+
+<form th:action="@{/posts/add}" method="post" enctype="multipart/form-data" th:object="${postDTO}">
+    <div>
+        <label for="content">Nội dung:</label><br>
+        <textarea id="content" th:field="*{content}" rows="5" cols="40"></textarea>
+    </div>
+
+    <div>
+        <label for="image">Chọn ảnh:</label>
+        <input type="file" id="image" th:field="*{image}"/>
+    </div>
+
+    <div>
+        <button type="submit">Đăng bài</button>
+    </div>
+</form>
+
+<br>
+<a th:href="@{/posts}">Quay lại danh sách bài viết</a>
+
+</body>
+</html>
